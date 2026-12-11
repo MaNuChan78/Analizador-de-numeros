@@ -1,8 +1,10 @@
+/* Estilos generales y centrado */
 * {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
     font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    -webkit-tap-highlight-color: transparent; /* Elimina el destello gris al tocar en móviles */
 }
 
 body {
@@ -12,10 +14,11 @@ body {
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    min-height: 100vh;
-    padding: 20px;
+    min-height: 100dvh; /* Se adapta dinámicamente a la barra de direcciones del navegador móvil */
+    padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
 }
 
+/* Base compartida para las secciones de la tarjeta */
 #Encabezado,
 #Analizador,
 #Resultado {
@@ -26,6 +29,7 @@ body {
     box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.08);
 }
 
+/* 1. Encabezado */
 #Encabezado {
     padding-top: 28px;
     padding-bottom: 18px;
@@ -34,12 +38,13 @@ body {
 }
 
 header {
-    font-size: 1.6rem;
+    font-size: clamp(1.35rem, 4.5vw, 1.6rem); /* Escala suavemente según el ancho de pantalla */
     font-weight: 700;
     color: #0f172a;
     letter-spacing: -0.5px;
 }
 
+/* 2. Área de entrada y botón */
 #Analizador {
     display: flex;
     gap: 10px;
@@ -48,8 +53,10 @@ header {
 
 #numeros {
     flex: 1;
+    min-width: 0; /* Evita que el input desborde el contenedor en pantallas estrechas */
+    min-height: 48px; /* Área táctil cómoda */
     padding: 12px 16px;
-    font-size: 1rem;
+    font-size: 16px; /* 16px exactos evita el auto-zoom en Safari (iOS) al tocar el input */
     border: 2px solid #cbd5e1;
     border-radius: 10px;
     outline: none;
@@ -62,6 +69,7 @@ header {
 }
 
 #btnanalizar {
+    min-height: 48px; /* Estándar de accesibilidad táctil */
     padding: 12px 20px;
     font-size: 1rem;
     font-weight: 600;
@@ -70,57 +78,68 @@ header {
     border: none;
     border-radius: 10px;
     cursor: pointer;
+    touch-action: manipulation; /* Elimina el retraso de 300ms al tocar en móviles */
     transition: background-color 0.2s, transform 0.1s;
 }
 
-#btnanalizar:hover {
-    background-color: #2563eb;
+@media (hover: hover) {
+    #btnanalizar:hover {
+        background-color: #2563eb;
+    }
+
+    #resultados p:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.06);
+    }
 }
 
 #btnanalizar:active {
+    background-color: #1d4ed8;
     transform: scale(0.97);
 }
 
+/* 3. Contenedor de resultados */
 #Resultado {
     padding-bottom: 28px;
     border-radius: 0 0 16px 16px;
 }
 
+/* Oculta el bloque de resultados mientras <p id="resultados"> esté vacío */
 #Resultado:has(#resultados:empty) {
     display: none;
 }
 
+/* Cuadrícula para las estadísticas */
 #resultados {
     display: grid;
+    grid-template-columns: repeat(2, 1fr);
     gap: 12px;
     padding-top: 20px;
     border-top: 1px solid #e2e8f0;
 }
 
-#resultados p, #resultados {
+/* Diseño individual de cada estadística resaltada */
+#resultados p {
     background-color: #f8fafc;
     border: 1px solid #e2e8f0;
-    border-left: 5px solid #CF1111;
+    border-left: 5px solid #3b82f6;
     padding: 12px 14px;
     border-radius: 8px;
-    font-size: 20px;
+    font-size: 1rem;
     font-weight: 600;
     color: #334155;
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+    word-break: break-word; /* Evita desbordes si ingresan cifras muy largas */
     transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-#resultados p:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.06);
-}
-
+/* Colores distintos para destacar métricas clave */
 #cantidad {
     grid-column: span 2;
     background-color: #eff6ff !important;
     border-left-color: #2563eb !important;
     text-align: center;
-    font-size: 1.15rem !important;
+    font-size: 1.1rem !important;
 }
 
 #suma {
@@ -149,4 +168,43 @@ header {
     background-color: #fef2f2 !important;
     border-left-color: #dc2626 !important;
     color: #991b1b !important;
+}
+
+/* Ajustes responsivos para teléfonos (pantallas menores a 480px) */
+@media (max-width: 480px) {
+    #Encabezado,
+    #Analizador,
+    #Resultado {
+        padding-left: 18px;
+        padding-right: 18px;
+    }
+
+    #Encabezado {
+        padding-top: 22px;
+        padding-bottom: 14px;
+    }
+
+    #Analizador {
+        flex-direction: column; /* Apila el input y el botón para mayor comodidad táctil */
+        padding-bottom: 20px;
+    }
+
+    #btnanalizar {
+        width: 100%;
+    }
+
+    #Resultado {
+        padding-bottom: 22px;
+    }
+}
+
+/* Soporte para pantallas muy estrechas (ej. 320px o plegables cerrados) */
+@media (max-width: 350px) {
+    #resultados {
+        grid-template-columns: 1fr;
+    }
+
+    #cantidad {
+        grid-column: span 1;
+    }
 }
