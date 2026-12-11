@@ -4,103 +4,117 @@
     margin: 0;
     padding: 0;
     font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-    -webkit-tap-highlight-color: transparent; /* Elimina el destello gris al tocar en móviles */
+    -webkit-tap-highlight-color: transparent;
 }
 
 body {
-    background-color: #f0f4f8;
-    color: #1e293b;
+    background-color: #0f172a;
+    color: #f1f5f9;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    min-height: 100dvh; /* Se adapta dinámicamente a la barra de direcciones del navegador móvil */
+    min-height: 100dvh;
     padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+    overflow-x: hidden;
 }
 
 /* Base compartida para las secciones de la tarjeta */
 #Encabezado,
 #Analizador,
 #Resultado {
-    background-color: #ffffff;
+    background-color: #18181b;
     width: 100%;
     max-width: 480px;
-    padding: 0 28px;
-    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.08);
+    padding: 0 24px;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+    overflow: hidden;
 }
 
 /* 1. Encabezado */
 #Encabezado {
-    padding-top: 28px;
+    padding-top: 26px;
     padding-bottom: 18px;
     border-radius: 16px 16px 0 0;
     text-align: center;
 }
 
 header {
-    font-size: clamp(1.35rem, 4.5vw, 1.6rem); /* Escala suavemente según el ancho de pantalla */
+    font-size: clamp(1.35rem, 4.5vw, 1.65rem);
     font-weight: 700;
-    color: #0f172a;
+    color: #f8fafc;
     letter-spacing: -0.5px;
+    line-height: 1.25;
 }
 
 /* 2. Área de entrada y botón */
 #Analizador {
     display: flex;
+    align-items: center;
     gap: 10px;
     padding-bottom: 24px;
+    width: 100%;
 }
 
 #numeros {
-    flex: 1;
-    min-width: 0; /* Evita que el input desborde el contenedor en pantallas estrechas */
-    min-height: 48px; /* Área táctil cómoda */
-    padding: 12px 16px;
-    font-size: 16px; /* 16px exactos evita el auto-zoom en Safari (iOS) al tocar el input */
-    border: 2px solid #cbd5e1;
+    flex: 1 1 auto;
+    min-width: 0;
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 14px;
+    font-size: 16px;
+    color: #f8fafc;
+    background-color: #27272a;
+    border: 2px solid #3f3f46;
     border-radius: 10px;
     outline: none;
     transition: border-color 0.2s, box-shadow 0.2s;
 }
 
+#numeros::placeholder {
+    color: #a1a1aa;
+}
+
 #numeros:focus {
     border-color: #3b82f6;
-    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.25);
 }
 
 #btnanalizar {
-    min-height: 48px; /* Estándar de accesibilidad táctil */
-    padding: 12px 20px;
+    flex: 0 0 auto;
+    white-space: nowrap;
+    min-height: 48px;
+    padding: 12px 18px;
     font-size: 1rem;
     font-weight: 600;
     color: #ffffff;
-    background-color: #3b82f6;
+    background-color: #2563eb;
     border: none;
     border-radius: 10px;
     cursor: pointer;
-    touch-action: manipulation; /* Elimina el retraso de 300ms al tocar en móviles */
+    touch-action: manipulation;
     transition: background-color 0.2s, transform 0.1s;
 }
 
 @media (hover: hover) {
     #btnanalizar:hover {
-        background-color: #2563eb;
+        background-color: #1d4ed8;
     }
 
-    #resultados p:hover {
+    #Resultado p#resultados > p:hover {
         transform: translateY(-2px);
-        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.06);
+        box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
     }
 }
 
 #btnanalizar:active {
-    background-color: #1d4ed8;
+    background-color: #1e40af;
     transform: scale(0.97);
 }
 
 /* 3. Contenedor de resultados */
 #Resultado {
-    padding-bottom: 28px;
+    padding-bottom: 24px;
     border-radius: 0 0 16px 16px;
 }
 
@@ -109,102 +123,39 @@ header {
     display: none;
 }
 
-/* Cuadrícula para las estadísticas */
-#resultados {
+/* Contenedor principal <p id="resultados"> sin borde ni fondo propio */
+#Resultado p#resultados {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 12px;
-    padding-top: 20px;
-    border-top: 1px solid #e2e8f0;
+    width: 100%;
+    padding: 20px 0 0 0;
+    margin: 0;
+    background: transparent;
+    border: none;
+    border-top: 1px solid #27272a;
+    border-radius: 0;
+    box-shadow: none;
 }
 
-/* Diseño individual de cada estadística resaltada */
-#resultados p {
-    background-color: #f8fafc;
-    border: 1px solid #e2e8f0;
+/* Tarjetas individuales de cada estadística */
+#Resultado p#resultados > p {
+    min-width: 0;
+    margin: 0;
+    background-color: #202024;
+    border: 1px solid #323238;
     border-left: 5px solid #3b82f6;
     padding: 12px 14px;
     border-radius: 8px;
     font-size: 1rem;
     font-weight: 600;
-    color: #334155;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
-    word-break: break-word; /* Evita desbordes si ingresan cifras muy largas */
+    line-height: 1.35;
+    color: #f1f5f9;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    word-break: break-word;
     transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 /* Colores distintos para destacar métricas clave */
-#cantidad {
-    grid-column: span 2;
-    background-color: #eff6ff !important;
-    border-left-color: #2563eb !important;
-    text-align: center;
-    font-size: 1.1rem !important;
-}
-
-#suma {
-    border-left-color: #8b5cf6 !important;
-}
-
-#promedio {
-    border-left-color: #06b6d4 !important;
-}
-
-#impares {
-    border-left-color: #f59e0b !important;
-}
-
-#pares {
-    border-left-color: #6366f1 !important;
-}
-
-#maximo {
-    background-color: #f0fdf4 !important;
-    border-left-color: #16a34a !important;
-    color: #166534 !important;
-}
-
-#minimo {
-    background-color: #fef2f2 !important;
-    border-left-color: #dc2626 !important;
-    color: #991b1b !important;
-}
-
-/* Ajustes responsivos para teléfonos (pantallas menores a 480px) */
-@media (max-width: 480px) {
-    #Encabezado,
-    #Analizador,
-    #Resultado {
-        padding-left: 18px;
-        padding-right: 18px;
-    }
-
-    #Encabezado {
-        padding-top: 22px;
-        padding-bottom: 14px;
-    }
-
-    #Analizador {
-        flex-direction: column; /* Apila el input y el botón para mayor comodidad táctil */
-        padding-bottom: 20px;
-    }
-
-    #btnanalizar {
-        width: 100%;
-    }
-
-    #Resultado {
-        padding-bottom: 22px;
-    }
-}
-
-/* Soporte para pantallas muy estrechas (ej. 320px o plegables cerrados) */
-@media (max-width: 350px) {
-    #resultados {
-        grid-template-columns: 1fr;
-    }
-
-    #cantidad {
-        grid-column: span 1;
-    }
-}
+#Resultado p#resultados > #cantidad {
+    grid-column: 1 /
